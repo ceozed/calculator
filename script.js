@@ -48,6 +48,8 @@ const clearButton = document.querySelector(".clear");
 clearButton.addEventListener("click", () => {
   currentNumber = "";
   display.textContent = 0;
+  firstNumber = "";
+operator = "";
 });
 
 
@@ -60,7 +62,14 @@ let operator = "";
 const operators = document.querySelectorAll(".operator");
 
 operators.forEach(button => {
-  button.addEventListener("click", () => {
+     
+    button.addEventListener("click", () => {
+       
+        if (operator !== "" && currentNumber !== "") {
+  currentNumber = String(operate(operator, Number(firstNumber), Number(currentNumber)));
+  display.textContent = currentNumber;
+}
+
     firstNumber = currentNumber;
     operator = button.textContent;
     currentNumber = "";
