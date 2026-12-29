@@ -49,3 +49,30 @@ clearButton.addEventListener("click", () => {
   currentNumber = "";
   display.textContent = 0;
 });
+
+
+
+
+
+let firstNumber = "";
+let operator = "";
+
+const operators = document.querySelectorAll(".operator");
+
+operators.forEach(button => {
+  button.addEventListener("click", () => {
+    firstNumber = currentNumber;
+    operator = button.textContent;
+    currentNumber = "";
+  });
+});
+
+
+
+const equalsButton = document.querySelector(".equals");
+
+equalsButton.addEventListener("click", () => {
+  const result = operate( operator, Number(firstNumber), Number(currentNumber));
+  display.textContent = result;
+  currentNumber = String(result);
+});
