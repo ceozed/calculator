@@ -1,0 +1,34 @@
+body {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+  font-family: sans-serif;
+}
+
+.calculator {
+  width: 300px;
+  padding: 16px;
+  background: #222;
+  border-radius: 12px;
+}
+
+.display {
+  background: #ddd;
+  font-size: 32px;
+  text-align: right;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+button {
+  font-size: 20px;
+  padding: 16px;
+}
